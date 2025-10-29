@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réseau - IT Solutions</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style1.css">
+  <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons.js"></script>
+
+
+  <style>
+    
+
+
+/* Variables CSS pour la gestion des couleurs */
+:root {
+    --primary-color: #0077b6; /* Bleu foncé professionnel */
+    --secondary-color: #00b4d8; /* Cyan lumineux pour l'accent */
+    --text-color: #333;
+    --light-bg: #f5f9ff; /* Arrière-plan très clair */
+    --dark-bg: #111;
+}
+
+/* Section Héro (Hero) */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('image/1674246817223.jpg') no-repeat center center/cover;
+    /* Remplacez 'placeholder-network-bg.jpg' par une image de réseau/câbles professionnelle */
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-section h1 {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.hero-section p {
+    font-size: 1.3em;
+    margin-bottom: 30px;
+}
+
+#cta-button {
+    background-color: var(--secondary-color);
+    color: var(--dark-bg);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+#cta-button:hover {
+    background-color: #66d9ef; /* Un peu plus clair */
+    transform: translateY(-2px);
+}
+
+/* Sections Générales */
+section {
+    padding: 80px 5%;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 2.5em;
+    margin-bottom: 50px;
+    color: var(--primary-color);
+    position: relative;
+    display: inline-block;
+}
+
+section h2::after {
+    content: '';
+    display: block;
+    width: 60%;
+    height: 4px;
+    background-color: var(--secondary-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* Section Services */
+.services-section {
+    background-color: var(--light-bg);
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: left;
+    border-top: 5px solid var(--primary-color);
+    cursor: pointer;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border-top-color: var(--secondary-color);
+}
+
+.service-card .icon {
+    font-size: 3em;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.service-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.4em;
+    color: var(--primary-color);
+}
+
+/* Section Expertise (Animation des stats) */
+.expertise-section {
+    background-color: white;
+}
+
+.expertise-details {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.detail-item {
+    text-align: center;
+}
+
+.stat {
+    font-size: 3.5em;
+    font-weight: 700;
+    color: var(--secondary-color);
+    display: inline-block;
+}
+
+.detail-item span {
+    font-size: 2em;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.detail-item p {
+    font-size: 1.1em;
+    color: var(--text-color);
+    margin-top: 5px;
+}
+
+
+
+/* Responsive Design (Créativité: s'adapte aux mobiles) */
+@media (max-width: 768px) {
+  
+
+    nav {
+        margin-top: 15px;
+    }
+
+    nav a {
+        margin: 0 10px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.5em;
+    }
+
+    .expertise-details {
+        flex-direction: column;
+    }
+
+    .detail-item {
+        margin-bottom: 30px;
+    }
+}
+
+
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div ><img  class="logo" src="image/IMG-20250928-WA0008-removebg-preview.png" alt=""></div>
+    <nav class="navbar">
+      <ul class="nav-links" id="navMenu">
+        <li><a href="index.html" >Accueil</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="liste_reseau.html" class="active">Réseau</a></li>
+        <li><a href="liste_boutique.html">Boutique</a></li>
+        <li><a href="liste_logiciel.html">Logiciel</a></li>
+        <li><a href="liste_communication.html">Communication</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="menu-toggle" id="menuToggle">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+    
+  </header>
+   <body>
+    
+   <main>
+        <section id="hero" class="hero-section">
+            <h1>L'Avenir de Votre Réseau Commence Ici.</h1>
+            <p>Sécurité, Vitesse et Fiabilité. Des solutions réseau taillées pour votre croissance.</p>
+            <button id="cta-button">Découvrez nos Services</button>
+        </section>
+
+        <section id="services" class="services-section">
+            <h2>Nos Services Réseau Essentiels</h2>
+            <div class="services-container">
+                <div class="service-card" data-service="securite">
+                    <div class="icon">🔒</div>
+                    <h3>Cybersécurité Avancée</h3>
+                    <p>Protection périmétrique, VPN, détection d'intrusion et audits réguliers pour une tranquillité d'esprit totale.</p>
+                </div>
+                <div class="service-card" data-service="cloud">
+                    <div class="icon">☁️</div>
+                    <h3>Infrastructure Cloud & Hybride</h3>
+                    <p>Mise en place et optimisation de vos réseaux dans des environnements Cloud (AWS, Azure) et hybrides.</p>
+                </div>
+                <div class="service-card" data-service="wifi">
+                    <div class="icon">📶</div>
+                    <h3>Réseaux Sans Fil Haute Densité</h3>
+                    <p>Conception et déploiement de Wi-Fi ultra-rapide et stable pour bureaux, entrepôts et événements.</p>
+                </div>
+                <div class="service-card" data-service="support">
+                    <div class="icon">🛠️</div>
+                    <h3>Support et Maintenance 24/7</h3>
+                    <p>Surveillance proactive de votre réseau et intervention rapide de nos experts certifiés en cas d'incident.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="expertise" class="expertise-section">
+            <h2>Notre Engagement: Performance et Innovation</h2>
+            <div class="expertise-details">
+                <div class="detail-item">
+                    <span class="stat" data-target="99.99">0</span><span>%</span>
+                    <p>Disponibilité Garantie</p>
+                </div>
+                <div class="detail-item">
+                    <span class="stat" data-target="15">0</span><span>+</span>
+                    <p>Années d'Expérience</p>
+                </div>
+                <div class="detail-item">
+                    <span class="stat" data-target="450">0</span><span>+</span>
+                    <p>Projets Réussis</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+
+    <footer class="footer">
+    <div class="para">
+         <div class="page">
+        <h2>Pages</h2>
+        
+       <a href="index.html">Accueil</a><br>
+       <a href="service.html">Services</a><br>
+       <a href="liste_boutique.html">Boutique</a><br>
+       <a href="liste_logiciel.html">Logiciel</a><br>
+       <a href="liste_communication.html">Communication</a><br>
+       <a href="liste_reseau.html">Réseau</a><br>
+       <a href="contact.html">Contact</a>
+       
+      </div>
+    <div class="parone">
+      <h2>Services</h2>
+    <p>Solutions TIC pour entreprises et particuliers.</p>
+    <div class="icons">
+      <a href=""><ion-icon name="logo-facebook"></ion-icon></a>
+      <a href=""><ion-icon name="logo-instagram"></ion-icon></a>
+      <a href=""><ion-icon name="logo-google"></ion-icon></a>
+      <a href="https://wa.me/22897596666"><ion-icon name="logo-whatsApp"></ion-icon></a>
+    </div>
+    </div>
+    <div class="partow">
+     <h2><a href="contact.html"> Contact</a></h2>
+    <p>Aide</p>
+    <p>
+      contact@rlcservices.com <br>
+      +228 97 59 66 66 / 93 29 66 66
+    </p>
+    </div>
+    </div>
+        <p class="copy">© 2025 IT Solutions | Mentions légales | Politique de confidentialité</p>
+
+  </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+

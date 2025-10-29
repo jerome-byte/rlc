@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logiciel</title>
+    <link rel="stylesheet" href="style1.css">
+    <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        /* 
+           STYLES GÉNÉRAUX & RESET
+           */
+        :root {
+            --primary-color: #007bff; /* Bleu Tech / Logiciel */
+            --secondary-color: #28a745; /* Vert Succès */
+            --text-color: #343a40;
+            --bg-light: #f8f9fa;
+            --padding-section: 20px 20px;
+        }
+
+        body {
+            
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: white;
+            transition: background-color 0.5s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        h2,h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: #ff7200;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /*
+         HERO
+         */
+
+        .hero {
+            background:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),url(image/logiciel.webp) ;
+            background-size: cover;
+            height: 60vh;
+            width: 100%;
+            text-align: center;
+           display: flex;
+            justify-content: center;
+            align-items: center;
+            top: 60%;
+            color: #f4f7f6
+        }
+
+        
+
+        .hero h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #f4f7f6
+        }
+
+        /* 
+           SECTION SERVICES
+            */
+        .services-section {
+            padding: var(--padding-section);
+            text-align: center;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .service-item {
+            background: white;
+            border-left: 5px solid #979a9c;;
+            border-radius: 6px;
+            padding: 30px;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            opacity: 0; /* Pour l'animation JS */
+            transform: translateY(30px); /* Pour l'animation JS */
+        }
+
+        .service-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-item h3 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            color: #0a1a2f;
+        }
+
+        .detail-list {
+            list-style: none;
+            margin-top: 20px;
+            padding-left: 0;
+            font-size: 0.95em;
+        }
+
+        .detail-list li {
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .detail-list li::before {
+            content: "➤"; /* Petite icône technique */
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        /* 
+           SECTION IMAGE & EXPERTISE
+           */
+        .expertise-section {
+            padding: var(--padding-section);
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .expertise-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            text-align: left;
+        }
+
+        .expertise-text {
+            flex: 1;
+            min-width: 50%;
+        }
+
+        .expertise-image-container {
+            flex-shrink: 0;
+            width: 350px;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 50%;
+            border: 2px solid  #979a9c;
+            box-shadow: 0 0 0 10px rgba(0, 123, 255, 0.2);
+        }
+
+        .expertise-image {
+            width: 100%;
+            height: 100%;
+            object-fit: auto;
+            display: block;
+        }
+        /* 
+           RESPONSIVE DESIGN (Media Queries)
+           */
+        @media (max-width: 992px) {
+            .expertise-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .expertise-image-container {
+                order: -1; /* Place l'image au-dessus du texte sur mobile */
+                margin-bottom: 30px;
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h2 {
+                font-size: 2em;
+            }
+            .hero {
+                padding: 60px 20px;
+            }
+            .service-item {
+                padding: 20px;
+            }
+        }
+
+        /*footer*/
+
+        .fot{
+            border: none;
+            margin: 0;
+        }
+
+        .pat{
+            color: #e0e0e0;
+        }
+    </style>
+
+</head>
+<body>
+    <header class="header">
+    <div ><img  class="logo" src="image/IMG-20250928-WA0008-removebg-preview.png" alt=""></div>
+      <nav class="navbar">
+      <ul class="nav-links" id="navMenu">
+        <li><a href="index.html" >Accueil</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="liste_logiciel.html" class="active">Logiciel</a></li>
+        <li><a href="liste_boutique.html">Boutique</a></li>
+        <li><a href="liste_reseau.html">Réseau</a></li>
+        <li><a href="liste_communication.html">Communication</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="menu-toggle" id="menuToggle">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+  </header>
+    <section class="hero">
+        <div class="container">
+            <h3>Conception et Développement de Solutions Logicielles Sur Mesure.</h3>
+            <p>Notre équipe d'experts codeurs transforme vos défis métier en outils numériques performants et évolutifs.</p>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="container">
+            <h2>Nos Domaines d'Intervention Logiciel</h2>
+
+            <div class="service-grid">
+                <div class="service-item scroll-animate">
+                    <h3>Applications Web Sur Mesure 🌐</h3>
+                    <p>Développement full-stack d'applications web robustes, rapides et sécurisées, adaptées à vos processus internes ou externes.</p>
+                    <ul class="detail-list">
+                        <li>Architecture Microservices ou Monolithique</li>
+                        <li>Intégration de APIs tierces (paiement, CRM)</li>
+                        <li>Interface utilisateur (UI/UX) centrée sur l'humain</li>
+                        <li>Déploiement Cloud (AWS, Azure, Google Cloud)</li>
+                    </ul>
+                </div>
+
+                <div class="service-item scroll-animate">
+                    <h3>Applications Mobiles NATIVES / Hybrides 📱</h3>
+                    <p>Des expériences utilisateur fluides sur iOS et Android pour maximiser l'engagement et l'accessibilité de vos services.</p>
+                    <ul class="detail-list">
+                        <li>Développement natif (Swift/Kotlin) ou cross-platform (React Native/Flutter)</li>
+                        <li>Tests rigoureux sur différents appareils</li>
+                        <li>Publication et maintenance sur App Store & Google Play</li>
+                        <li>Intégration de fonctionnalités hors-ligne</li>
+                    </ul>
+                </div>
+
+                <div class="service-item scroll-animate">
+                    <h3>Audit de Code et Modernisation du SI 🚀</h3>
+                    <p>Évaluation approfondie de votre code source et de votre infrastructure pour garantir la pérennité, la sécurité et la performance de votre système d'information.</p>
+                    <ul class="detail-list">
+                        <li>Analyse de la dette technique et refactoring</li>
+                        <li>Migration de systèmes legacy vers des technologies modernes</li>
+                        <li>Tests de performance et de sécurité (pentesting)</li>
+                        <li>Mise en place de l'intégration et du déploiement continus (CI/CD)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="expertise-section">
+        <div class="container">
+            <h2>Notre Approche de Développement</h2>
+            <div class="expertise-content scroll-animate">
+                <div class="expertise-image-container">
+                    <img src="image/Sas-2.webp" alt="Image illustrant le développement logiciel et l'expertise technique" class="expertise-image">
+                </div>
+                <div class="expertise-text">
+                    <h3>La Méthode Agile au Service de l'Innovation</h3>
+                    <p>Notre processus de développement est fondé sur la **méthodologie Agile**, garantissant une livraison itérative et des ajustements rapides en fonction de vos retours. Nous privilégions une transparence totale, avec des revues régulières (Sprints) et des outils de suivi accessibles.</p>
+                    <p>Chaque projet est mené par un Chef de Projet dédié et une équipe de développeurs full-stack, assurant une expertise technique complète du frontend au backend.</p>
+                    <p>Notre objectif n'est pas seulement de coder, mais de fournir une **solution métier** qui crée de la valeur ajoutée durablement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+   <!-- FOOTER -->
+  <footer class="footer">
+    <div class="para">
+         <div class="page">
+        <h2>Pages</h2>
+        
+       <a href="index.html">Accueil</a><br>
+       <a href="service.html">Services</a><br>
+       <a href="liste_boutique.html">Boutique</a><br>
+       <a href="liste_logiciel.html">Logiciel</a><br>
+       <a href="liste_communication.html">Communication</a><br>
+       <a href="liste_reseau.html">Réseau</a><br>
+       <a href="contact.html">Contact</a>
+       
+      </div>
+    <div class="parone">
+      <h2 class="fot">Services</h2>
+    <p class="pat">Solutions TIC pour entreprises et particuliers.</p>
+    <div class="icons">
+      <a href=""><ion-icon name="logo-facebook"></ion-icon></a>
+      <a href=""><ion-icon name="logo-instagram"></ion-icon></a>
+      <a href=""><ion-icon name="logo-google"></ion-icon></a>
+      <a href="https://wa.me/22897596666"><ion-icon name="logo-whatsApp"></ion-icon></a>
+    </div>
+    </div>
+    <div class="partow">
+     <h2 class="fot"><a href="contact.html"> Contact</a></h2>
+    <p>Aide</p>
+    <p>
+      contact@rlcservices.com <br>
+      +228 97 59 66 66 / 93 29 66 66
+    </p>
+    </div>
+    </div>
+        <p class="copy">© 2025 IT Solutions | Mentions légales | Politique de confidentialité</p>
+
+  </footer>
+
+ <script>
+   
+        // JAVASCRIPT : DYNAMISME AVEC L'ANIMATION AU SCROLL
+       
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.scroll-animate');
+
+            const observerOptions = {
+                root: null, // viewport
+                rootMargin: '0px',
+                threshold: 0.1 // Déclenche quand 10% de l'élément est visible
+            };
+
+            const observerCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Ajoute la classe 'visible' qui lance l'animation CSS
+                        entry.target.classList.add('visible');
+                        // Réduit le délai pour les éléments suivants
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+            // Observer tous les éléments qui doivent s'animer
+            elements.forEach((el, index) => {
+                // Ajout d'un petit délai basé sur l'index pour un effet "en cascade"
+                el.style.transitionDelay = `${index * 0.15}s`;
+                el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(el);
+            });
+        });
+    </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

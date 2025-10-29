@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactez-nous</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style1.css">
+    <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons.js"></script>
+
+</head>
+<body>
+    
+<header class="header">
+    <div ><img  class="logo" src="image/IMG-20250928-WA0008-removebg-preview.png" alt=""></div>
+      <nav class="navbar">
+      <ul class="nav-links" id="navMenu">
+        <li><a href="index.html" >Accueil</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="liste_boutique.html">Boutique</a></li>
+        <li><a href="liste_logiciel.html">Logiciel</a></li>
+        <li><a href="liste_reseau.html">Réseau</a></li>
+        <li><a href="liste_communication.html">Communication</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="menu-toggle" id="menuToggle">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+  </header>
+  
+    <section class="contact">
+        <h1>Contactez-nous</h1>
+        <p>Nous serons heureux de répondre à vos questions</p>
+    </section>
+
+    
+        <section class="contact-container">
+          
+           
+            <!-- Formulaire -->
+            <div class="contact-form">
+                <h2>Envoyez-nous un message</h2>
+                <form action="contact.php" method="post">
+                    <label for="nom">Nom complet</label>
+                    <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="Votre e-mail" required>
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Écrivez votre message ici..." rows="5" required></textarea>
+
+                    <button type="submit">Envoyer</button>
+                </form>
+                   <a href="https://wa.me/+228 97596666" class="whatsapp-float" target="_blank" title="Écrivez-nous sur WhatsApp">
+                   <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+                    </a>
+
+            </div>
+
+            <!-- Coordonnées -->
+            <div class="contact-info">
+                <h2>Nos coordonnées</h2>
+                <p><strong>Adresse :</strong>  123 Rue de l'Innovation, Lomé, Togo</p>
+                <p><strong>Téléphone :</strong> +228 97 59 66 66 / 93 29 66 66</p>
+                <p><strong>Email :</strong>contact@rlcservices.com </p>
+                <p><strong>Horaires :</strong> Lun - Ven : 8h00 - 18h00</p>
+                    <!-- Carte Google Maps -->
+                <div class="map-container">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3977.124980707576!2d1.1869639!3d6.1319354!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1023e317eaa5b2e7%3A0xf5c6ff52a776fe0d!2sLom%C3%A9%2C%20Togo!5e0!3m2!1sfr!2stg!4v1710517375349!5m2!1sfr!2stg" 
+            width="100%"
+           height="350" 
+           style="border:0; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2);" 
+           allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+                </div>
+            </div>
+
+        </section>
+
+
+    <!-- FOOTER -->
+     <footer class="footer">
+    <div class="para">
+       <div class="page">
+        <h2>Pages</h2>
+        
+       <a href="index.html">Accueil</a><br>
+       <a href="service.html">Services</a><br>
+       <a href="liste_boutique.html">Boutique</a><br>
+       <a href="liste_logiciel.html">Logiciel</a><br>
+       <a href="liste_communication.html">Communication</a><br>
+       <a href="liste_reseau.html">Réseau</a><br>
+       <a href="contact.html">Contact</a>
+       
+      </div>
+    <div class="parone">
+      <h2>Services</h2>
+    <p>Solutions TIC pour entreprises et particuliers.</p>
+    <div class="icons">
+      <a href=""><ion-icon name="logo-facebook"></ion-icon></a>
+      <a href=""><ion-icon name="logo-instagram"></ion-icon></a>
+      <a href=""><ion-icon name="logo-google"></ion-icon></a>
+      <a href="https://wa.me/22897596666"><ion-icon name="logo-whatsApp"></ion-icon></a>
+    </div>
+    </div>
+    <div class="partow">
+     <h2><a href="contact.html"> Contact</a></h2>
+    <p>Aide</p>
+    <p>
+      contact@rlcservices.com <br>
+       +228 97 59 66 66 / 93 29 66 66
+    </p>
+    </div>
+    </div>
+        <p class="copy">© 2025 IT Solutions | Mentions légales | Politique de confidentialité</p>
+
+  </footer>
+  <script src="script.js"></script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Tech Solutions - IT, Électricité, Sécurité & Télécom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons.js"></script>
+    <link rel="stylesheet" href="style1.css">
+
+    <style>
+        
+
+              /* ====================
+           STYLES GLOBALS & RESET
+           ==================== */
+        :root {
+            --primary-color: #007bff; /* Bleu vibrant */
+            --secondary-color: #28a745; /* Vert pour l'accentuation */
+            --text-color: #343a40;
+            --background-light: #f8f9fa;
+            --background-dark: #343a40;
+            --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: white;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        h1, h2, h3 {
+            color: var(--background-dark);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5em;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block;
+            margin: 0 auto 40px auto;
+            width: fit-content;
+        }
+
+        section {
+            padding: 0px 0;
+        }
+        
+        /* ====================
+           HEADER & NAVIGATION
+           ==================== */
+        header {
+            background-color: var(--background-dark);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-light);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: white;
+            width: 150px;
+            margin-left: 3rem;
+        }
+
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap; /* Permet un léger wrap si l'écran est juste trop petit */
+        }
+
+        .nav-links li {
+            margin-left: 15px;
+        }
+
+        .nav-links a {
+            color: white;
+            padding: 8px 12px;
+            display: block;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .menu-toggle .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: white;
+            transition: all var(--transition-speed) ease-in-out;
+        }
+
+        /* ====================
+           HERO SECTION
+           ==================== */
+        #hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url(image/p001-pica.png);
+            background-size: cover;
+            background-position: center center;
+            color: white;
+            height: 60vh;
+            text-align: center;
+            padding: 20px 20px;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            color: white;
+            font-size: 3.8em;
+            margin-bottom: 25px;
+        }
+
+        .hero-content p {
+            font-size: 1.6em;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+            transition: background-color var(--transition-speed);
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .btn-primary:hover {
+            background-color: #1e7e34;
+            color: white;
+        }
+        
+        /* ====================
+           DOMAINE SECTIONS (Card Layout)
+           ==================== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .domain-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow-light);
+            overflow: hidden;
+            transition: transform var(--transition-speed);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .domain-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .card-header i {
+            font-size: 1.5em;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+        
+        .card-body h4 {
+            color: var(--background-dark);
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .card-body ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 15px;
+        }
+        
+        .card-body ul li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .card-body ul li::before {
+            content: "✓";
+            color: var(--secondary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .image-placeholder {
+            height: 200px;
+            background-color: #e6f0ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            color: var(--primary-color);
+        }
+
+        /* ====================
+           ACCORDEON (Expertise)
+           ==================== */
+        .accordion-item {
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background-color: var(--background-light);
+            color: var(--text-color);
+            padding: 18px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            transition: background-color var(--transition-speed);
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .accordion-header:hover {
+            background-color: #e9ecef;
+        }
+
+        .accordion-content {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            display: none; /* Masqué par défaut */
+        }
+        
+        .accordion-content p {
+            margin-bottom: 10px;
+        }
+
+        .accordion-header i {
+            transition: transform var(--transition-speed);
+        }
+
+        .accordion-item.active .accordion-header i {
+            transform: rotate(180deg);
+        }
+
+
+
+        
+        /* ====================
+           RESPONSIVE DESIGN (Media Queries)
+           ==================== */
+        @media (max-width: 1024px) {
+            .nav-links li {
+                margin-left: 10px;
+            }
+
+            
+      
+.nav-links {
+  display: none;
+  flex-direction: column;
+  width:100%;
+  text-align: center;
+  position: absolute;
+  top: 70px; /* Hauteur de l'entête */
+  left: 0;
+  background-color: var(--background-dark);
+  box-shadow: var(--shadow-light);
+}
+
+.nav-links.active {
+  display: flex;
+}
+
+.nav-links li {
+  margin: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-links a {
+  padding: 15px 20px;
+  text-transform: uppercase;
+}
+
+.menu-toggle {
+  display: block;
+}
+            
+/* Animation du Hamburger */
+.menu-toggle.active .bar:nth-child(2) { opacity: 0; }
+.menu-toggle.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-toggle.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  
+}
+        
+        
+        @media (max-width: 850px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                position: absolute;
+                top: 70px; /* Hauteur de l'entête */
+                left: 0;
+                background-color: var(--background-dark);
+                box-shadow: var(--shadow-light);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-links a {
+                padding: 15px 20px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+            
+            /* Animation du Hamburger */
+            .menu-toggle.active .bar:nth-child(2) { opacity: 0; }
+            .menu-toggle.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .menu-toggle.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            #hero{
+                padding: 70px 20px;
+            }
+
+            .btn-primary{
+                width: 50%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                width: 95%;
+            }
+            h2 {
+                font-size: 2em;
+            }
+            .hero-content h1 {
+                font-size: 1.5rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .btn-primary{
+                width: 50%;
+            }
+        }
+/*footer*/
+        
+        .fot{
+            border: none;
+            margin: 0;
+        }
+
+        .pat{
+            color: #e0e0e0;
+        }
+
+        .parone{
+            justify-content: flex-start;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div ><img  class="logo" src="image/IMG-20250928-WA0008-removebg-preview.png" alt=""></div>
+            <nav>
+                <ul class="nav-links" id="navMenu">
+                    <li><a href="index.html" >Accueil</a></li>
+                    <li><a href="service.html" class="active">Services</a></li>
+                    <li><a href="#solution-info">Informatique</a></li>
+                    <li><a href="#maintenance-fourniture">Maintenance & Fourniture</a></li>
+                    <li><a href="#controle-acces">Contrôle d'accès</a></li>
+                    <li><a href="#genie-electrique">Génie Électrique</a></li>
+                    <li><a href="#telecom">Télécom</a></li>
+                    <li><a href="#energie">Énergie</a></li>
+                    <li><a href="liste_boutique.html">Boutique</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle" id="menuToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>L'Intégration Totale : IT, Bâtiment Intelligent et Énergie</h1>
+            <p>Six pôles d'expertise pour une infrastructure performante, sécurisée et durable.</p>
+             <a href="contact.html"><button class="btn-primary" id="heroContactBtn"> DÉMARREZ VOTRE PROJET</button></a>
+        </div>
+    </section>
+    
+    <section id="solution-info" class="bg-light">
+        <div class="container" style="text-align: center;">
+            <h2>Solution Informatique <i class="fas fa-desktop"></i></h2>
+            <p class="section-description" style="margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Nous concevons, déployons et gérons des infrastructures IT résilientes et optimisées pour la croissance de votre entreprise.
+            </p>
+            <div class="cards-grid">
+                <div class="domain-card">
+                    <div class="card-header"><i class="fas fa-cloud"></i><h3>Cloud & DevOps</h3></div>
+                    <div class="card-body">
+                        <h4>Expertise :</h4>
+                        <ul>
+                            <li>Migration vers **Azure/AWS/GCP**.</li>
+                            <li>Virtualisation (VMWare, Hyper-V).</li>
+                            <li>Conteneurisation (Docker, Kubernetes).</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Description : Solutions évolutives, facturation à l'usage et haute disponibilité garanties.</p>
+                    </div>
+                </div>
+                <div class="domain-card">
+                    <div class="card-header"><i class="fas fa-shield-alt"></i><h3>Cybersécurité</h3></div>
+                    <div class="card-body">
+                        <h4>Expertise :</h4>
+                        <ul>
+                            <li>Audit de pénétration et vulnérabilité.</li>
+                            <li>Pare-feu UTM et Next-Gen.</li>
+                            <li>**Solutions de Zero Trust** et MFA.</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Réalisation : Mise en conformité RGPD/ISO 27001 pour des PME industrielles.</p>
+                    </div>
+                </div>
+                <div class="domain-card">
+                    <div class="card-header"><i class="fas fa-database"></i><h3>Données & Sauvegarde</h3></div>
+                    <div class="card-body">
+                        <h4>Expertise :</h4>
+                        <ul>
+                            <li>Plan de Reprise d'Activité (PRA).</li>
+                            <li>Sauvegarde et Archivage.</li>
+                            <li>Stockage SAN/NAS haute performance.</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Description : Systèmes de backup 3-2-1 pour une perte de données minimale.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="maintenance-fourniture">
+        <div class="container" style="text-align: center;">
+            <h2>Fourniture & Maintenance IT <i class="fas fa-cogs"></i></h2>
+            <p class="section-description" style="margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Un guichet unique pour l'achat de matériel certifié et des contrats de maintenance préventive et curative.
+            </p>
+            <div class="cards-grid">
+                <div class="domain-card" style="border-top-color: #ffc107;">
+                    <div class="card-header" style="background-color: #ffc107;"><i class="fas fa-laptop-house"></i><h3>Maintenance et Support</h3></div>
+                    <div class="card-body">
+                        <h4>Services :</h4>
+                        <ul>
+                            <li>Support utilisateurs **Niveaux 1, 2 et 3**.</li>
+                            <li>Maintenance préventive des serveurs.</li>
+                            <li>Gestion du parc informatique (MDM/UEM).</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Réalisation : Contrat de maintenance 24/7 pour un réseau d'agences bancaires.</p>
+                    </div>
+                </div>
+                <div class="domain-card" style="border-top-color: #ffc107;">
+                    <div class="card-h<div class="card-header" style="background-color: #ffc107;"><i class="fas fa-laptop-house"></i><h3>Maintenance et Support</h3></div>
+                    <div class="card-body">
+                        <h4>Services :</h4>
+                        <ul>
+                            <li>Support utilisateurs **Niveaux 1, 2 et 3**.</li>
+                            <li>Maintenance préventive des serveurs.</li>
+                            <li>Gestion du parc informatique (MDM/UEM).</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Réalisation : Contrat de maintenance 24/7 pour un réseau d'agences bancaires.</p>
+                    </div>
+                </div>
+                <div class="domain-card" style="border-top-color: #ffc107;">
+                    <div class="card-header" style="background-color: #ffc107;"><i class="fas fa-box-open"></i><h3>Fourniture Matériel</h3></div>
+                    <div class="card-body">
+                        <h4>Produits :</h4>
+                        <ul>
+                            <li>Serveurs, Postes de Travail, PC Portables.</li>
+                            <li>Équipements réseaux (Switches, Routeurs Cisco/Juniper).</li>
+                            <li>Licences logicielles (Microsoft, Adobe, etc.).</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Description : Partenariats avec les plus grands constructeurs mondiaux (HP, Dell, Lenovo).</p>
+                    </div>
+                </div>
+                <div class="domain-card" style="border-top-color: #ffc107;">
+                    <div class="card-header" style="background-color: #ffc107;"><i class="fas fa-recycle"></i><h3>Audit et Renouvellement</h3></div>
+                    <div class="card-body">
+                        <h4>Processus :</h4>
+                        <ul>
+                            <li>Audit du Cycle de Vie du Matériel.</li>
+                            <li>Proposition de solutions de **location financière**.</li>
+                            <li>Gestion du démantèlement écologique des équipements (DEEE).</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Expertise : Optimisation du TCO (Total Cost of Ownership) du matériel.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="controle-acces" class="bg-light">
+        <div class="container" style="text-align: center;">
+            <h2>Contrôle d'accès <i class="fas fa-key"></i></h2>
+            <p class="section-description" style="margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Nous assurons la sécurité physique et logique de vos infrastructures grâce à des solutions intégrées et traçables.
+            </p>
+            <div class="cards-grid">
+                <div class="domain-card" style="border-top-color: #dc3545;">
+                    <div class="card-header" style="background-color: #dc3545;"><i class="fas fa-fingerprint"></i><h3>Biométrie & Identification</h3></div>
+                    <div class="card-body">
+                        <h4>Technologie :</h4>
+                        <ul>
+                            <li>Reconnaissance faciale et rétinienne.</li>
+                            <li>Contrôle d'accès par empreinte digitale.</li>
+                            <li>Gestion des visiteurs (VMS).</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Description : Sécurité maximale pour les zones sensibles et salles serveurs.</p>
+                    </div>
+                </div>
+                <div class="domain-card" style="border-top-color: #dc3545;">
+                    <div class="card-header" style="background-color: #dc3545;"><i class="fas fa-video"></i><h3>Vidéo Surveillance IP</h3></div>
+                    <div class="card-body">
+                        <h4>Services :</h4>
+                        <ul>
+                            <li>Caméras HD et 4K (Axis, Bosch).</li>
+                            <li>Analyse vidéo intelligente (détection d'intrusion).</li>
+                            <li>Stockage vidéo sécurisé (NVR/VMS).</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Réalisation : Déploiement de 100+ caméras avec gestion centralisée.</p>
+                    </div>
+                </div>
+                <div class="domain-card" style="border-top-color: #dc3545;">
+                    <div class="card-header" style="background-color: #dc3545;"><i class="fas fa-door-open"></i><h3>Portiques & Barrières</h3></div>
+                    <div class="card-body">
+                        <h4>Matériel :</h4>
+                        <ul>
+                            <li>Gestion d'accès par carte/badge (RFID/NFC).</li>
+                            <li>Contrôle des flux pour parkings et zones industrielles.</li>
+                            <li>Intégration avec les systèmes d'alarme.</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Expertise : Installation de portiques anti-fraude pour la gestion du personnel.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="genie-electrique">
+        <div class="container" style="text-align: center;">
+            <h2>Génie Électrique <i class="fas fa-bolt"></i></h2>
+            <p class="section-description" style="margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Des installations électriques fiables et conformes pour les bâtiments tertiaires et industriels.
+            </p>
+            <div class="cards-grid">
+                <div class="domain-card" style="border-top-color: #00bcd4;">
+                    <div class="card-header" style="background-color: #00bcd4;"><i class="fas fa-radiation"></i><h3>Courants Forts (CFO)</h3></div>
+                    <div class="card-body">
+                        <h4>Prestations :</h4>
+                        <ul>
+                            <li>Distribution électrique BT/HT.</li>
+                            <li>Tableaux généraux basse tension (TGBT).</li>
+                            <li>Éclairage et gestion de l'éclairage intelligent.</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Réalisation : Rénovation électrique complète d'un immeuble de bureaux de 10 étages.</p>
+                    </div>
+                </div>
+                <div class="domain-card" style="border-top-color: #00bcd4;">
+                    <div class="card-header" style="background-color: #00bcd4;"><i class="fas fa-network-wired"></i><h3>Courants Faibles (CFA)</h3></div>
+                    <div class="card-body">
+                        <h4>Prestations :</h4>
+                        <ul>
+                            <li>Câblage VDI (Voix, Données, Image) Cat. 6A et 7.</li>
+                            <li>Détection incendie et systèmes d'alarme.</li>
+                            <li>Systèmes de Gestion Technique du Bâtiment (**GTB/BMS**).</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Expertise : Mise en place de réseaux informatiques certifiés et haut débit.</p>
+                    </div>
+                </div>
+                <div class="domain-card" style="border-top-color: #00bcd4;">
+                    <div class="card-header" style="background-color: #00bcd4;"><i class="fas fa-charging-station"></i><h3>Bornes de Recharge</h3></div>
+                    <div class="card-body">
+                        <h4>Installation :</h4>
+                        <ul>
+                            <li>Bornes de recharge pour véhicules électriques.</li>
+                            <li>Audit de capacité du réseau.</li>
+                            <li>Solutions de paiement et de gestion d'énergie associées.</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Description : Fourniture et installation de bornes en entreprise ou copropriété.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="telecom" class="bg-light">
+        <div class="container" style="text-align: center;">
+            <h2>Télécom <i class="fas fa-phone-alt"></i></h2>
+            <p class="section-description" style="margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Connectivité et communication unifiée pour une collaboration sans faille.
+            </p>
+            <div class="cards-grid">
+                <div class="domain-card" style="border-top-color: #6f42c1;">
+                    <div class="card-header" style="background-color: #6f42c1;"><i class="fas fa-headset"></i><h3>Téléphonie IP & ToIP</h3></div>
+                    <div class="card-body">
+                        <h4>Solutions :</h4>
+                        <ul>
+                            <li>Standard téléphonique Cloud (PBX).</li>
+                            <li>VoIP et Trunk SIP.</li>
+                            <li>Outils de communication unifiée (UCaaS).</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Réalisation : Migration de 500 postes vers une solution de téléphonie 100% IP.</p>
+                    </div>
+                </div>
+                <div class="domain-card" style="border-top-color: #6f42c1;">
+                    <div class="card-header" style="background-color: #6f42c1;"><i class="fas fa-wifi"></i><h3>Réseaux sans fil (Wi-Fi)</h3></div>
+                    <div class="card-body">
+                        <h4>Expertise :</h4>
+                        <ul>
+                            <li>Audit de couverture et étude de site.</li>
+                            <li>Déploiement Wi-Fi professionnel (Cisco, Meraki).</li>
+                            <li>Sécurité des accès sans fil (802.1X).</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Description : Wi-Fi haute densité pour entrepôts et centres de congrès.</p>
+                    </div>
+                </div>
+                <div class="domain-card" style="border-top-color: #6f42c1;">
+                    <div class="card-header" style="background-color: #6f42c1;"><i class="fas fa-satellite-dish"></i><h3>Fibre Optique & Liens</h3></div>
+                    <div class="card-body">
+                        <h4>Services :</h4>
+                        <ul>
+                            <li>Raccordement Fibre Optique Pro (FTTO/FTTE).</li>
+                            <li>Liassons Data sécurisées (VPN, MPLS).</li>
+                            <li>Supervision proactive des liens.</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Expertise : Garantir une bande passante symétrique et des GTR (Garantie de Temps de Rétablissement) courts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<section id="energie">
+        <div class="container" style="text-align: center;">
+            <h2>Énergie <i class="fas fa-leaf"></i></h2>
+            <p class="section-description" style="margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Des solutions durables pour l'efficacité énergétique et l'autonomie de vos installations.
+            </p>
+            <div class="cards-grid">
+                <div class="domain-card" style="border-top-color: #17a2b8;">
+                    <div class="card-header" style="background-color: #17a2b8;"><i class="fas fa-solar-panel"></i><h3>Énergie Solaire</h3></div>
+                    <div class="card-body">
+                        <h4>Installation :</h4>
+                        <ul>
+                            <li>Étude et pose de panneaux photovoltaïques.</li>
+                            <li>Solutions d'autoconsommation.</li>
+                            <li>Maintenance et nettoyage des installations.</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Réalisation : Toiture solaire industrielle avec revente de surplus au réseau.</p>
+                    </div>
+                </div>
+                <div class="domain-card" style="border-top-color: #17a2b8;">
+                    <div class="card-header" style="background-color: #17a2b8;"><i class="fas fa-lightbulb"></i><h3>Efficacité Énergétique</h3></div>
+                    <div class="card-body">
+                        <h4>Audit :</h4>
+                        <ul>
+                            <li>Audit de performance énergétique (APE).</li>
+                            <li>Remplacement de l'éclairage par des solutions LED.</li>
+                            <li>Optimisation des systèmes de chauffage et climatisation.</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Description : Réduction des coûts d'exploitation et de l'empreinte carbone.</p>
+                    </div>
+                </div>
+                <div class="domain-card" style="border-top-color: #17a2b8;">
+                    <div class="card-header" style="background-color: #17a2b8;"><i class="fas fa-battery-full"></i><h3>Alimentation Secourue</h3></div>
+                    <div class="card-body">
+                        <h4>Matériel :</h4>
+                        <ul>
+                            <li>Installation et maintenance d'onduleurs (UPS).</li>
+                            <li>Groupes électrogènes et batteries.</li>
+                            <li>Continuité de service garantie (Data Centers, Salles Serveurs).</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic;">Expertise : Fourniture de systèmes d'alimentation sans interruption haut de gamme.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="expertise" style="background-color: var(--background-light);">
+        <div class="container">
+            <h2 style="margin-bottom: 20px; text-align: center;">Notre Approche & Expertise 💡</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr; ">
+                
+                <div>
+                    <h3>Méthodologie Certifiée</h3>
+                    <div class="accordion">
+                        <div class="accordion-item active">
+                            <div class="accordion-header">
+                                Approche Globale et Intégrée <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="accordion-content" style="display: block;">
+                                <p>Nous sommes l'unique interlocuteur pour tous vos besoins techniques (IT, Bâtiment, Énergie). Cette synergie garantit une compatibilité et une efficacité maximales entre les différents systèmes.</p>
+                                <p><strong>Certifications :</strong> ISO 9001, Partenariats Gold avec les leaders technologiques.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                Qualité et Conformité (Normes) <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <p>Nos installations respectent les normes les plus strictes : **NF C 15-100** pour l'électricité, normes VDI, et conformité **RGPD** pour la gestion des données de sécurité physique.</p>
+                                <p><strong>Garantie :</strong> Tous nos travaux sont couverts par une garantie décennale.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                Innovation et R&D <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <p>Nous investissons dans la nouvelle technologie sur l'**IoT Industriel (IIoT)**, les systèmes de bâtiment intelligent (Smart Building) et les solutions d'énergie verte.</p>
+                                <p><strong>Engagement :</strong> Proposer des solutions d'avenir et durables.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+         <!-- FOOTER -->
+  <footer class="footer">
+    <div class="para">
+     <div class="page">
+        <h2>Pages</h2>
+        
+       <a href="index.html">Accueil</a><br>
+       <a href="service.html">Services</a><br>
+       <a href="liste_boutique.html">Boutique</a><br>
+       <a href="liste_logiciel.html">Logiciel</a><br>
+       <a href="liste_communication.html">Communication</a><br>
+       <a href="liste_reseau.html">Réseau</a><br>
+       <a href="contact.html">Contact</a>
+       
+      </div>
+    <div class="parone">
+      <h2 class="fot">Services</h2>
+    <p class="pat">Solutions TIC pour entreprises et particuliers.</p>
+    <div class="icons">
+      <a href=""><ion-icon name="logo-facebook"></ion-icon></a>
+      <a href=""><ion-icon name="logo-instagram"></ion-icon></a>
+      <a href=""><ion-icon name="logo-google"></ion-icon></a>
+      <a href="https://wa.me/22897596666"><ion-icon name="logo-whatsApp"></ion-icon></a>
+    </div>
+    </div>
+    <div class="partow">
+     <h2 class="fot"><a href="contact.html"> Contact</a></h2>
+    <p>Aide</p>
+    <p>
+      contact@rlcservices.com <br>
+      +228 97 59 66 66 / 93 29 66 66
+    </p>
+    </div>
+    </div>
+        <p class="copy">© 2025 IT Solutions | Mentions légales | Politique de confidentialité</p>
+
+  </footer>
+    
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+                      /* ==================== 1. MENU RESPONSIVE (Toggle) ==================== */
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                menuToggle.classList.toggle('active');
+            });
+            
+            
+
+
+            /* ==================== 2. ACCORDÉON (Expertise) ==================== */
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const item = header.parentElement;
+                    const content = header.nextElementSibling;
+                    
+                    const isActive = item.classList.contains('active');
+                    
+                    // Toggle l'état (ouvre/ferme)
+                    if (isActive) {
+                        item.classList.remove('active');
+                        content.style.display = 'none';
+                    } else {
+                        // Fermer les autres (comportement d'accordéon exclusif)
+                        document.querySelectorAll('.accordion-item.active').forEach(activeItem => {
+                            activeItem.classList.remove('active');
+                            activeItem.querySelector('.accordion-content').style.display = 'none';
+                        });
+                        
+                        item.classList.add('active');
+                        content.style.display = 'block';
+                    }
+                });
+            });
+
+
+            
+
+
+            });
+        
+    </script>
+
+
+    
+</body>
+</html>
+
+
+        
